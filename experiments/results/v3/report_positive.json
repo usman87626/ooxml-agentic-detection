@@ -1,0 +1,333 @@
+{
+  "run_id": "v3",
+  "model_analysis": "gpt-4o-mini",
+  "model_aggregator": "gpt-4o-mini",
+  "rna_policy": "positive",
+  "counts": {
+    "total_predictions": 284,
+    "clean": 142,
+    "malicious": 142,
+    "errored_no_verdict": 0,
+    "economics_n": 283,
+    "excluded_from_economics": 1,
+    "needs_web_analysis_flagged": 79
+  },
+  "metrics": {
+    "confusion_matrix": {
+      "TP": 127,
+      "TN": 135,
+      "FP": 7,
+      "FN": 15
+    },
+    "scored": 284,
+    "excluded_from_matrix": 0,
+    "accuracy": 0.9225,
+    "precision": 0.9478,
+    "recall_tpr": 0.8944,
+    "specificity_tnr": 0.9507,
+    "fpr": 0.0493,
+    "f1": 0.9203,
+    "balanced_accuracy": 0.9225,
+    "roc_auc_riskscore": 0.9285
+  },
+  "timing": {
+    "end_to_end_ms": {
+      "n": 283,
+      "min": 3105.77,
+      "max": 119645.61,
+      "mean": 6099.8035,
+      "median": 4878.74,
+      "p90": 8717.96,
+      "p95": 9824.23,
+      "total": 1726244.4
+    },
+    "reasoning_ms": {
+      "n": 283,
+      "min": 3050.33,
+      "max": 119436.72,
+      "mean": 5962.0345,
+      "median": 4767.05,
+      "p90": 8567.27,
+      "p95": 9759.37,
+      "total": 1687255.76
+    },
+    "extraction_ms": {
+      "n": 283,
+      "min": 18.9,
+      "max": 940.63,
+      "mean": 114.1498,
+      "median": 74.21,
+      "p90": 271.75,
+      "p95": 345.89,
+      "total": 32304.39
+    },
+    "deterministic_ms": {
+      "n": 283,
+      "min": 1.28,
+      "max": 395.2,
+      "mean": 23.6193,
+      "median": 7.84,
+      "p90": 36.7,
+      "p95": 95.55,
+      "total": 6684.25
+    },
+    "intent_ms": {
+      "n": 256,
+      "min": 933.85,
+      "max": 6209.72,
+      "mean": 1307.7626,
+      "median": 1226.715,
+      "p90": 1534.37,
+      "p95": 1736.24,
+      "total": 334787.23
+    },
+    "macro_ms": {
+      "n": 66,
+      "min": 0.01,
+      "max": 6538.09,
+      "mean": 1601.6108,
+      "median": 1531.495,
+      "p90": 2149.64,
+      "p95": 2304.06,
+      "total": 105706.31
+    },
+    "aggregator_ms": {
+      "n": 283,
+      "min": 2468.57,
+      "max": 118105.03,
+      "mean": 4405.5202,
+      "median": 3523.02,
+      "p90": 5425.05,
+      "p95": 6874.2,
+      "total": 1246762.22
+    },
+    "end_to_end_seconds_mean": 6.1
+  },
+  "economics": {
+    "prompt_tokens": {
+      "n": 283,
+      "min": 2308,
+      "max": 18403,
+      "mean": 4368.417,
+      "median": 3723,
+      "p90": 8250,
+      "p95": 9621,
+      "total": 1236262
+    },
+    "completion_tokens": {
+      "n": 283,
+      "min": 218,
+      "max": 8067,
+      "mean": 357.735,
+      "median": 274,
+      "p90": 484,
+      "p95": 538,
+      "total": 101239
+    },
+    "total_tokens": {
+      "n": 283,
+      "min": 2526,
+      "max": 26470,
+      "mean": 4726.1519,
+      "median": 4110,
+      "p90": 8880,
+      "p95": 10097,
+      "total": 1337501
+    },
+    "llm_calls_per_sample": {
+      "n": 283,
+      "min": 1.0,
+      "max": 3.0,
+      "mean": 2.1307,
+      "median": 2.0,
+      "p90": 3.0,
+      "p95": 3.0,
+      "total": 603.0
+    },
+    "cost_usd": {
+      "n": 283,
+      "min": 0.0005,
+      "max": 0.0076,
+      "mean": 0.0009,
+      "median": 0.0008,
+      "p90": 0.0016,
+      "p95": 0.0018,
+      "total": 0.2462
+    },
+    "avg_tokens_per_sample": 4726.2,
+    "avg_cost_per_sample_usd": 0.00087,
+    "total_cost_usd": 0.246183,
+    "projected_cost_per_1000_usd": 0.8699
+  },
+  "run_totals": {
+    "samples_scored": 283,
+    "total_llm_tokens": 1337501,
+    "total_prompt_tokens": 1236262,
+    "total_completion_tokens": 101239,
+    "total_cost_usd": 0.246183,
+    "avg_cost_per_sample_usd": 0.00087,
+    "avg_tokens_per_sample": 4726.2,
+    "wall_clock_seconds": 1985.93,
+    "summed_end_to_end_seconds": 1726.24,
+    "summed_reasoning_seconds": 1687.26,
+    "avg_end_to_end_seconds": 6.1,
+    "throughput_docs_per_min": 8.55,
+    "projected_cost_per_1000_usd": 0.8699,
+    "projected_cost_per_million_usd": 869.9
+  },
+  "per_stage": {
+    "intent": {
+      "prompt_tokens": 343070,
+      "completion_tokens": 12357,
+      "total_tokens": 355427,
+      "cost_usd": 0.058875,
+      "calls": 256
+    },
+    "macro": {
+      "prompt_tokens": 212569,
+      "completion_tokens": 4327,
+      "total_tokens": 216896,
+      "cost_usd": 0.034482,
+      "calls": 64
+    },
+    "aggregator": {
+      "prompt_tokens": 680623,
+      "completion_tokens": 84555,
+      "total_tokens": 765178,
+      "cost_usd": 0.152826,
+      "calls": 283
+    }
+  },
+  "verdict_distribution": {
+    "CLEAN": 150,
+    "SUSPICIOUS": 90,
+    "MALICIOUS": 44
+  },
+  "deterministic_floor": {
+    "verdicts_influenced_by_floor": 2,
+    "share_of_scored": 0.007
+  },
+  "by_doc_type": {
+    "Word Document (OOXML)": {
+      "TN": 71,
+      "FP": 7,
+      "TP": 56
+    },
+    "Excel Workbook (OOXML)": {
+      "TN": 6,
+      "TP": 13,
+      "FN": 12
+    },
+    "PowerPoint Presentation (OOXML)": {
+      "TN": 57,
+      "TP": 3,
+      "FN": 3
+    },
+    "Excel Macro-Enabled Workbook (OOXML)": {
+      "TN": 1,
+      "TP": 55
+    }
+  },
+  "signal_firing_on_true_positives": {
+    "has_macros": 64,
+    "obfuscation_detected": 57,
+    "template_injection_detected": 34,
+    "has_dangerous_activex": 5,
+    "macroless_attacks_detected": 4,
+    "xlm_detected": 2,
+    "dde_detected": 1
+  },
+  "signal_firing_on_false_positives": {},
+  "false_negatives": [
+    {
+      "filename": "0fba081a041620c29f47805a53d21b06fbd45602e919ea9faf4932d384307e32.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 10,
+      "signals_present": []
+    },
+    {
+      "filename": "30dd7640f02734a767711193cff12b0de100a15180661ed64b7f5e6c8a7325a2.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "4cce78237c2dd903e6f277f50753aeb2f63e1f856722b5a379a81e306af3ae71.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "59e868574332d2aae75eef795596950f4c27d5b782b1a83853e66663077050ea.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "5c8de7c3ff4d9ad542fe30c13e84cfe205122faefb6427cf7323298eb47ab0d3.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "6940e671332dc30c524c8d856f980a7dc52c08121a54213599a3540d47a82785.pptx",
+      "doc_type": "PowerPoint Presentation (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "6eb0c244dd286ae14af2f201e66ff971d8ad21135e2d619751e3755d606eb748.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 1,
+      "signals_present": []
+    },
+    {
+      "filename": "82a6bc0c91753e50d86d70e628559aa98d59ce8d18a54c0096dc4d61570c7313.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "92779228416f0dce42fd4e3d1ead5cfaecf563694391c01f421c53edd773b72e.pptx",
+      "doc_type": "PowerPoint Presentation (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "a3e22155f561785a485206de87c68b4a1b15e2103202f0269fb6ac3f0cb661ea.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "b291f17e5402645975b43f5c77bccfe4086521a8692a03416155b67d6c681c2d.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "d7f87f322803a94fe4e9e14cd5d01204ad361b4e5466217194650620fc506cc2.pptx",
+      "doc_type": "PowerPoint Presentation (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "dd5084a5b4c7e9853eff014ba9fd15ed00493372ec41181a3e5a169be080597a.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 1,
+      "signals_present": []
+    },
+    {
+      "filename": "f7824521fa09069c426fb84f0a96ec7f070defa691c5699e2f265e5151d5a458.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    },
+    {
+      "filename": "f816fa23310189511527310951896f19f9b4496994b5e7e40df9f9f8e661bc0e.xlsx",
+      "doc_type": "Excel Workbook (OOXML)",
+      "risk_score": 5,
+      "signals_present": []
+    }
+  ]
+}
