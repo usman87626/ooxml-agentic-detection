@@ -53,6 +53,7 @@ python 02_run_reasoning.py --dataset data/labelled_dataset_r4.jsonl --run-id r4_
 python 02_run_reasoning.py --dataset data/labelled_dataset_r4.jsonl --run-id r4_nodes  --graph-mode nodes
 python 02_run_reasoning.py --dataset data/labelled_dataset_r4.jsonl --run-id r4_masked --graph-mode full --mask-doc-type
 python 02_run_reasoning.py --dataset data/labelled_dataset_r4.jsonl --run-id r4_off    --graph-mode off
+python 04_floor_ablation.py --compare-run results/r4_full --split test   # deterministic floor only, no LLM
 python 05_final_report.py --split test
 ```
 
@@ -66,8 +67,18 @@ LLM outputs are not perfectly deterministic even at temperature 0, so re-runs ma
 |---|---|---|---|---|
 | Agents' verdict (MALICIOUS or SUSPICIOUS = positive) | 78.2% | 84.0% | 0.810 | 24.1% |
 | MALICIOUS-only | 95.7% | 55.6% | 0.703 | 2.5% |
+| Deterministic floor only (no agents) | 93.7% | 72.8% | 0.819 | 5.1% |
 
 Full tables, ablations and confidence intervals: `experiments/results/final_r4/report_test.md`.
+
+## Results of the submitted manuscript (284 documents)
+
+The results reported in the manuscript come from run `v3` (21 June 2026, `gpt-4o-mini`, temperature 0) on 284 documents (142 malicious / 142 benign):
+
+- `experiments/results/v3/predictions.jsonl`: per-document verdict, risk score, reasoning, MITRE techniques, timings, tokens and cost.
+- `experiments/results/v3/report_positive.md` / `.json`: confusion matrix and metrics (precision 94.78%, recall 89.44%, F1 0.9203, FPR 4.93%), latency and cost.
+- `experiments/results/v3/ablation_floor_only.json`: deterministic floor alone vs. full pipeline.
+- `dataset/metadata/manifest_submission_284.csv`: SHA-256, label, format, source, malware family, fuzzy-hash group, VirusTotal result, label basis and verdict for every document.
 
 ## Safety
 
@@ -75,6 +86,6 @@ The framework performs static analysis only and never executes documents. Handle
 
 ## Citation
 
-Archived code and data: https://doi.org/10.5281/zenodo.23670749
+Archived code and data: https://doi.org/10.5281/zenodo.23910325
 
 [Article citation to be added after publication]
