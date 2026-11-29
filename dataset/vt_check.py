@@ -17,6 +17,7 @@ Usage (from the dataset/ folder):
   python vt_check.py --upload-unknown      # also submit files VirusTotal has never seen
   python vt_check.py --summary             # print the summary only, no API calls
   python vt_check.py --min-malicious 5     # threshold used in the summary (default 5)
+  python vt_check.py --clean-dir original_unverified_clean --out metadata/vt_results_original64.csv --upload-unknown
 """
 from __future__ import annotations
 
@@ -35,6 +36,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "metadata" / "vt_results.csv"
+DIRS = {"clean": HERE / "clean", "malicious": HERE / "malicious"}
 API = "https://www.virustotal.com/api/v3"
 OFFICE_EXT = {".docx", ".docm", ".dotx", ".dotm", ".xlsx", ".xlsm", ".xltx", ".xltm", ".xlsb",
               ".pptx", ".pptm", ".potx", ".potm", ".ppsx", ".ppsm"}
@@ -155,7 +157,9 @@ def save(rows: dict) -> None:
 def corpus() -> list[tuple[str, Path]]:
     out = []
     for label in ("clean", "malicious"):
-        for p in sorted((HERE / label).iterdir()):
+        if not DIRS[label].is_dir():
+            continue
+        for p in sorted(DIRS[label].iterdir()):
             if p.is_file() and not p.name.startswith((".", "~$")) and p.suffix.lower() in OFFICE_EXT:
                 out.append((label, p))
     return out
@@ -197,7 +201,15 @@ def main() -> None:
     ap.add_argument("--min-malicious", type=int, default=5, help="detection threshold for the summary")
     ap.add_argument("--summary", action="store_true", help="print the summary from the CSV only")
     ap.add_argument("--label", choices=["clean", "malicious"], help="only check files with this label")
+    ap.add_argument("--clean-dir", type=Path, help="check this folder as the clean set (e.g. original_unverified_clean)")
+    ap.add_argument("--out", type=Path, help="write results to this CSV instead of metadata/vt_results.csv")
     a = ap.parse_args()
+    global OUT
+    if a.out:
+        OUT = a.out.resolve()
+    if a.clean_dir:
+        DIRS["clean"] = a.clean_dir.resolve()
+        DIRS["malicious"] = HERE / "__none__"
 
     rows = load()
     if a.summary:
